@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responder journeys since 4.2</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--ink2:#5c5c5c;--line:#e2e2e2;--soft:#f5f5f4;--answered:#257de0;--missed:#f47230}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--ink2:#a8a8a8;--line:#363636;--soft:#232323;--answered:#338ced;--missed:#e76624}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:32px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:48px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px}
+.note{color:var(--ink2);font-size:14px}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.steps li{padding:14px 18px 4px 0}
+.steps b{display:block}
+.steps .n{font-size:24px;font-weight:650;margin:6px 0 2px;white-space:nowrap}
+.steps span{display:block;color:var(--ink2);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink2);margin:36px 0 0}
+.key{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:150px 230px 108px 108px 108px 1fr;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.head{color:var(--ink2);font-size:13px;padding:8px 0;border-top:0}
+.name b{display:block}
+.name span,.voice{color:var(--ink2);font-size:14px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.num i{display:none;font-style:normal;color:var(--ink2);font-size:13px}
+svg{display:block;width:220px;height:58px;overflow:visible}
+svg text{fill:var(--ink2);font-size:10px}
+.hit{fill:transparent}
+.hit:hover{fill:var(--ink);fill-opacity:.07}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:13px;display:none;max-width:240px;z-index:2}
+ul,ol{padding-left:20px;max-width:72ch}
+li{margin-bottom:6px}
+.steps{max-width:none}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:14px 0 18px;padding:14px 16px;background:var(--soft);border-radius:8px}
+.why dt{font-weight:650;font-size:14px}
+.why dd{margin:2px 0 0;font-size:15px}
+table{border-collapse:collapse;margin:16px 0 8px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 0 7px 28px;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{border-top:0;color:var(--ink2);font-size:13px;font-weight:400}
+tbody th{font-weight:650}
+.score{width:100%;max-width:860px}
+.score th span{display:block;font-weight:400;font-size:14px;color:var(--ink2)}
+.score .grp th{background:var(--soft);padding:8px 12px;font-size:14px}
+.score tr:not(.grp) th:first-child{padding-left:12px}
+.score td{padding-right:12px;white-space:nowrap}
+.score thead th{padding-right:12px}
+.score td[colspan]{color:var(--ink2);font-size:14px}
+@media (max-width:900px){.why{grid-template-columns:1fr;gap:10px}}
+@media (max-width:420px){th,td{padding-left:12px;font-size:14px}.score td,.score thead th{padding-left:6px;padding-right:4px}.score tr:not(.grp) th:first-child{padding-left:4px}.score th span{font-size:12px}}
+.steps li{margin:0}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:900px){
+ .steps{grid-template-columns:1fr 1fr}
+ .head{display:none}
+ .row{grid-template-columns:repeat(3,1fr);gap:8px 12px;padding:18px 0}
+ .name,.chart,.voice{grid-column:1/-1}
+ .num i{display:block}
+}
+@media (max-width:420px){.steps .n{font-size:20px}h1{font-size:27px}}
+@media print{.row{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Callouts are getting filled again, but four of our 16 responders have been left out</h1>
+<p class="lede">After 4.2, the share of callouts filled fell from 94.5% to 81.0%, then came back to 93.8%. Over the same weeks, four responders went from 28% of all pings to under 2%, and that is still getting worse.</p>
+<p>They were nearby. They missed a few pings, dropped down the ranking, and Dispatch began asking their neighbors instead. Part of the recovery is those neighbors covering for them.</p>
+<p class="note">Rook Dispatch. Compares 29 June to 11 August with 12 August (the 4.2 release) to 6 September 2026. Tickets run to 7 September.</p>
+
+<h2>How we are doing</h2>
+<p>A proposed way to read Dispatch's metrics. Rook's current headline metric is acceptance rate. This has not been agreed with Helen or Ravi yet.</p>
+<table class="score">
+<thead><tr><th scope="col">Metric</th><th scope="col">Before 4.2</th><th scope="col">Week of 19 Aug</th><th scope="col">Last week*</th></tr></thead>
+<tbody>
+<tr class="grp"><th colspan="4" scope="rowgroup">North Star: did the callout get a responder?</th></tr>
+<tr><th scope="row">Callouts filled<span>Share of callouts a responder took</span></th><td>94.5%</td><td>81.0%</td><td>93.8%</td></tr>
+</tbody>
+<tbody>
+<tr class="grp"><th colspan="4" scope="rowgroup">Inputs: what moves the North Star</th></tr>
+<tr><th scope="row">Acceptance rate<span>Share of pings taken</span></th><td>76.6%</td><td>61.8%</td><td>75.2%</td></tr>
+<tr><th scope="row">Missed rate<span>Share of pings not answered in time</span></th><td>2.3%</td><td>22.4%</td><td>12.4%</td></tr>
+<tr><th scope="row">Pings per callout<span>How many tries each callout takes</span></th><td>1.23</td><td>1.31</td><td>1.25</td></tr>
+<tr><th scope="row">Time-to-accept<span>How fast we get a yes</span></th><td colspan="3">Answer times needed</td></tr>
+</tbody>
+<tbody>
+<tr class="grp"><th colspan="4" scope="rowgroup">Guardrails: what must not break along the way</th></tr>
+<tr><th scope="row">Responders left out<span>Getting less than half their usual pings</span></th><td>0 or 1</td><td>4</td><td><b>5</b></td></tr>
+<tr><th scope="row">Quiet four's share of pings<span>Farlight, The Undertow, Vesper, Meteor Mite</span></th><td>28.2%</td><td>7.9%</td><td><b>1.7%</b></td></tr>
+<tr><th scope="row">Support tickets a week<span>All topics</span></th><td>8</td><td>31</td><td>22</td></tr>
+<tr><th scope="row">Coverage gap<span>Nobody available had the right skills</span></th><td colspan="3">Availability data needed</td></tr>
+</tbody>
+</table>
+<p class="note">*2 to 6 September, 5 days. Tickets cover 6 days, to 7 September. The fifth responder left out last week is Corporal Ashgrove, who also had one week this low in July.</p>
+<p><b>Why acceptance rate can't be the headline.</b> It only counts pings that were sent. A responder who stops being pinged drops out of the number, so it can rise while people are being left out. Callouts filled has the same blind spot, which is why it needs the guardrail. "Responders left out" would have flagged this in the week of 19 August.</p>
+
+<h2>Where the journey breaks</h2>
+<p>Averages before 4.2 compared with the whole period since, except where noted.</p>
+<ol class="steps" aria-label="The responder journey, before and since 4.2">
+<li><b>1. Get pinged</b><div class="n">49 → 2</div><span>weekly pings to the quiet four, before 4.2 and in the last week (5 days)</span></li>
+<li><b>2. Answer in time</b><div class="n">2.3% → 18.0%</div><span>of all pings missed</span></li>
+<li><b>3. Take the job</b><div class="n">5.5% → 11.1%</div><span>of callouts nobody took</span></li>
+<li><b>4. Ask for help</b><div class="n">0 → 45</div><span>tickets about quiet phones or pings that vanish; all 45 still open</span></li>
+</ol>
+
+<div class="legend"><span><i class="key" style="background:var(--answered)"></i>Pings answered (taken or turned down)</span><span><i class="key" style="background:var(--missed)"></i>Pings missed</span><span>One column per week from 1 July. The dashed line is 4.2. The last week has 5 days.</span></div>
+
+<div id="groups"></div>
+
+<h2>Why a few misses turn into silence</h2>
+<p>The routing code keeps a recent-acceptance score for each responder, from 0 to 1. It is one of the things that decides who gets pinged first.</p>
+<ol>
+<li><b>A miss counts the same as a no.</b> Either one takes off 0.12. A yes adds back 0.08.</li>
+<li><b>A low score moves a responder down the list,</b> so a neighbor gets asked first.</li>
+<li><b>The score never recovers on its own.</b> Only a yes raises it, and a responder who isn't pinged can't say yes.</li>
+</ol>
+<table>
+<thead><tr><th scope="col">Estimated score</th><th scope="col">12 Aug</th><th scope="col">19 Aug</th><th scope="col">26 Aug</th><th scope="col">6 Sep</th></tr></thead>
+<tbody>
+<tr><th scope="row">Farlight</th><td>0.84</td><td>0.40</td><td>0.04</td><td>0</td></tr>
+<tr><th scope="row">The Undertow</th><td>0.88</td><td>0.16</td><td>0.04</td><td>0</td></tr>
+<tr><th scope="row">Vesper</th><td>0.96</td><td>0.76</td><td>0.16</td><td>0</td></tr>
+<tr><th scope="row">Meteor Mite</th><td>1.00</td><td>0.44</td><td>0.28</td><td>0</td></tr>
+</tbody>
+</table>
+<p class="note">Rebuilt by running every ping since 29 June through the rules in the code. These are not scores read from the live system. The other 12 responders ended between 0.72 and 1.00.</p>
+<p>Once the quiet four were below 0.20, they were pinged for 6 of 93 callouts in their own areas. Meteor Mite and The Gale share one area, Eastgate: since 4.2, The Gale has been pinged for 54 of its 57 callouts and Meteor Mite for 9.</p>
+
+<h2>What likely set it off</h2>
+<p>The leading explanation is the shorter ping wait, cut from 90 to 60 seconds in 4.2. It makes misses more likely, and the scoring rules then turn misses into silence. The extra weight on proximity looks less likely, because on its own it should help nearby responders keep local jobs.</p>
+<p><b>This is strong evidence, not proof.</b> The scores are estimates, and "nearby" means a responder's usual area, not their live location.</p>
+
+<h2>What we don't know yet</h2>
+<ul>
+<li><b>Why these four missed those first pings.</b> Everyone got the same shorter wait.</li>
+<li><b>How long responders take to answer.</b> That would show how many misses a 90-second wait would have saved.</li>
+<li><b>Whether Vesper and Meteor Mite were set to available.</b> The handlers for Farlight and The Undertow checked, and both were.</li>
+</ul>
+
+<h2>Questions for the team</h2>
+<ul>
+<li><b>Wen and Marcus:</b> is this how the score works in the live system, and can the quiet four's scores be reset safely?</li>
+<li><b>Helen:</b> should callouts filled replace acceptance rate as Dispatch's headline metric?</li>
+<li><b>Ravi:</b> can we report responders left out each week, and start measuring time-to-accept and coverage gap?</li>
+<li><b>Nadia and Sofia:</b> can we ask the quiet four's handlers where the phone was and what happened when it buzzed? Nobody has filed a ticket for Vesper or Meteor Mite.</li>
+</ul>
+
+<footer class="note">
+<p>Sources: Rook database (pings, callouts, travel times, support tickets), the dispatch-routing code, and the four September handler interviews. "Pings a week" and "jobs a week" are averages for each period. Missed is the share of that responder's pings. Quotes are word for word.</p>
+<p>Rook Industries is a fictional company used in Product School's "Claude Code for PMs" course.</p>
+</footer>
+</main>
+<div id="tip" role="status"></div>
+<script>
+// name, handler, [pings, taken, missed] before, the same since, weekly pings, weekly missed, voice
+const G=[
+["Gone quiet","The journey breaks at step 1. None of the four has taken a job since 19 August.",["Missed 8 of 21 local pings in the first week of 4.2 (38%, against 5% for everyone else).","Pinged them for only 13 of the 123 callouts in their own areas from 19 August.","A low ranking score after missed pings."],[
+["Farlight","Linda Pruitt",[75,55,3],[11,2,7],[12,12,13,11,12,13,7,3,1,0],[0,1,0,1,0,1,4,2,1,0],"“starting to wonder if im still even in the system.” Last job 14 Aug."],
+["The Undertow","Desmond Okafor",[75,58,1],[14,3,9],[9,9,15,12,10,13,11,1,1,1],[0,1,0,0,0,0,6,1,1,1],"“First one in 9 days and he missed it.” Last job 17 Aug."],
+["Vesper","Aunt Dot",[86,70,3],[17,5,9],[15,13,14,16,12,13,10,5,2,0],[1,0,1,0,1,0,4,3,2,0],"“the phone just sits there and sits there.” Last job 17 Aug."],
+["Meteor Mite","Kip",[70,48,2],[14,3,8],[15,12,8,15,8,12,8,3,2,1],[0,0,0,2,0,0,4,2,1,1],"“asking if something's broken because it's so quiet.” Last job 19 Aug."]]],
+["Getting quieter","Pings are down about 20%, and jobs are down by about a third.",["Nothing different. They took 91% of local pings, against 92% before.","Still pinged them for every callout in their own areas.","About 31% fewer callouts in their areas. Citywide, callouts fell about 15%."],[
+["Corporal Ashgrove","Yusuf Demir",[63,49,1],[29,19,4],[14,5,15,6,11,10,10,7,9,3],[0,0,1,0,0,0,1,2,1,0],"“I cannot find a reason on our side.”"],
+["Halfmoon","Simone Fischer",[69,50,0],[33,21,5],[11,11,12,12,9,12,9,8,10,6],[0,0,0,0,0,0,2,2,1,0],"“That is three weeks below normal now.”"]]],
+["Busier, but missing more","The journey strains at step 2. All ten get more pings than before, and all ten miss a bigger share of them.",["Took 86 jobs outside their own areas. Before 4.2 they took none.","Sent them callouts from the quiet four's areas, usually about 14 minutes away.","The quiet four's work, which accounts for nearly all of the increase."],[
+["The Gale","Kip",[82,64,4],[69,48,8],[13,12,10,16,14,12,19,15,20,15],[1,0,0,1,1,1,2,4,1,1],"“Gale's exhausted.”"],
+["Nightwell","Marjorie Sung",[95,72,3],[70,47,8],[16,15,15,14,16,16,16,15,23,16],[0,1,0,1,0,0,3,1,3,1],"“The phone buzzed, she unlocked it, and it was gone.”"],
+["Stormwrack","Renata Kovač",[82,65,0],[63,45,9],[14,13,13,17,9,15,15,20,11,17],[0,0,0,0,0,0,3,4,0,2],"“phone buzzed, by the time i unlocked it, gone.”"],
+["Captain Vantage","Mr. Ambrose",[76,56,2],[59,42,6],[12,11,12,9,14,13,11,17,16,15],[0,1,0,1,0,0,1,3,0,2],"“I only see the boot half on.”"],
+["Sgt. Falkirk","Owen Bramwell",[63,50,2],[52,36,8],[10,8,11,12,8,10,13,11,19,9],[2,0,0,0,0,0,2,3,1,2],"“Is there a set amount of time before it moves on?”"],
+["Cindermark","Farid Haddad",[57,45,1],[42,29,5],[11,8,10,9,8,10,12,10,12,8],[0,0,1,0,0,0,1,1,2,1],"“He says it has happened more than once lately.”"],
+["Ironvale","Teresa Alvarez",[51,39,1],[39,26,7],[8,8,6,12,3,11,10,9,10,10],[0,0,0,0,1,0,2,1,2,2],"“She was not far from it.”"],
+["Sgt. Bulwark","Halloran",[57,43,0],[39,26,7],[9,9,7,10,9,10,11,8,13,7],[0,0,0,0,0,0,2,1,3,1],"“a callout went to someone else before he'd even got his boots on”"],
+["The Longcast","Graham Petrov",[45,34,1],[32,21,5],[10,5,7,8,6,8,7,12,6,7],[1,0,0,0,0,0,1,3,1,0],"“he had his thumb on the screen yesterday afternoon and it switched to someone else.”"],
+["The Drift","Beatrice Calloway",[39,33,1],[28,18,5],[7,5,5,7,4,8,6,8,8,6],[0,0,0,0,0,1,2,1,1,1],"“He was not happy. Is that expected?” The only one of the ten taking fewer jobs."]]]
+];
+const W=["1 Jul","8 Jul","15 Jul","22 Jul","29 Jul","5 Aug","12 Aug","19 Aug","26 Aug","2 Sep (5 days)"];
+const wk=(n,d)=>(n*7/d).toFixed(1), pc=(m,p)=>Math.round(100*m/p)+"%";
+function chart(name,p,m){
+  const k=44/23,b=46;let s="";
+  p.forEach((v,i)=>{
+    const x=i*22+3,a=v-m[i],ah=a*k,mh=m[i]*k,g=a&&m[i]?1.5:0;
+    if(a)s+=`<rect x="${x}" y="${b-ah}" width="16" height="${ah}" rx="1.5" fill="var(--answered)"/>`;
+    if(m[i])s+=`<rect x="${x}" y="${b-ah-mh}" width="16" height="${Math.max(mh-g,1)}" rx="1" fill="var(--missed)"/>`;
+    s+=`<rect class="hit" x="${i*22}" y="0" width="22" height="46" data-t="${name}, week of ${W[i]}: ${v} ping${v===1?"":"s"}, ${m[i]} missed"/>`;
+  });
+  return `<svg viewBox="0 0 220 58" role="img" aria-label="${name}, weekly pings from 1 July: ${p.join(", ")}. Missed: ${m.join(", ")}."><line x1="0" x2="220" y1="46" y2="46" stroke="var(--line)"/>${s}<line x1="132" x2="132" y1="0" y2="46" stroke="var(--ink2)" stroke-dasharray="3 3" pointer-events="none"/><text x="3" y="57">1 Jul</text><text x="135" y="57">4.2</text></svg>`;
+}
+document.getElementById("groups").innerHTML=G.map(([t,d,w,r])=>`<section><h2>${t}: ${r.length} responders</h2><p>${d}</p><dl class="why"><div><dt>What they did</dt><dd>${w[0]}</dd></div><div><dt>What Dispatch did</dt><dd>${w[1]}</dd></div><div><dt>What is driving it</dt><dd>${w[2]}</dd></div></dl><div class="row head"><div>Responder</div><div>Pings per week</div><div>Pings a week</div><div>Missed</div><div>Jobs a week</div><div>In their words, or their handler's</div></div>${r.map(([n,h,b,a,p,m,q])=>`<div class="row"><div class="name"><b>${n}</b><span>Handler: ${h}</span></div><div class="chart">${chart(n,p,m)}</div><div class="num"><i>Pings a week</i>${wk(b[0],44)} → ${wk(a[0],26)}</div><div class="num"><i>Missed</i>${pc(b[2],b[0])} → ${pc(a[2],a[0])}</div><div class="num"><i>Jobs a week</i>${wk(b[1],44)} → ${wk(a[1],26)}</div><div class="voice">${q}</div></div>`).join("")}</section>`).join("");
+const tip=document.getElementById("tip");
+document.addEventListener("pointermove",e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t){tip.style.display="none";return}
+tip.textContent=t;tip.style.display="block";tip.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8))+"px";tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-10)+"px"});
+// Self-check: the last four weekly columns must add up to each responder's total since 4.2
+window.mismatches=G.flatMap(g=>g[3]).filter(r=>r[4].slice(6).reduce((x,y)=>x+y,0)!==r[3][0]||r[5].slice(6).reduce((x,y)=>x+y,0)!==r[3][2]).map(r=>r[0]);
+</script>
+</body>
+</html>

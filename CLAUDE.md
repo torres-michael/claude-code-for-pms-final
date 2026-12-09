@@ -139,3 +139,20 @@ Module 1 notes:
   4.2 thread; only Marcus's offer of rough numbers.
 - Marcus's 14 Aug question about the routing change and responders who turn
   jobs down is still unanswered in the sources read.
+
+Module 2 and 3 notes (from the interviews, tickets, ping data and routing code):
+- Tickets and interviews rank the trouble differently: since 12 Aug, 32 of 107
+  tickets are "phone never goes off" and 15 are "gone before they could answer"
+  (2 are both, all 45 open); in the interviews, more handlers raised the second.
+- My read: a distribution issue. Farlight, The Undertow, Vesper and Meteor Mite
+  fell from 28% of pings to under 2%; ten others got busier, mostly from their
+  areas. Vesper and Meteor Mite have no tickets, only interviews.
+- Likely cause, not proven: the shorter ping wait led to misses; in the code a
+  miss costs the same as a no (-0.12 vs. +0.08 for a yes) and the score never
+  recovers on its own. Wen still needs to confirm this matches the live system.
+- Acceptance rate is misleading as a headline because it ignores people who
+  aren't pinged. Proposed, not agreed with Helen or Ravi: callouts filled as
+  North Star, acceptance rate as an input, "responders left out" as a guardrail.
+- Team page: `03-rewind/responder-journey-map.html`. Not sent; show Wen first.
+- Still open: why those four missed their first pings, how long responders take
+  to answer, and whether Vesper and Meteor Mite were set to available.
