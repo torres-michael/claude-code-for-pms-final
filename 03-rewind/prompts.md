@@ -44,4 +44,4 @@ Okay, looking at your North Star metric, your input metrics, and your guardrail 
 
 **Lab B, the pings and the tickets:** The pings and the tickets feel like a distribution issue.
 
-**Lab C, one responder:** What happened to ___ was ___.
+**Lab C, one responder:** What happened to Vesper and Farlight was that they went quiet and stopped getting pings. I followed all 16 responders to find common themes, and it feels like a distribution issue.

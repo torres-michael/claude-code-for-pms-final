@@ -156,3 +156,6 @@ Module 2 and 3 notes (from the interviews, tickets, ping data and routing code):
 - Team page: `03-rewind/responder-journey-map.html`. Not sent; show Wen first.
 - Still open: why those four missed their first pings, how long responders take
   to answer, and whether Vesper and Meteor Mite were set to available.
+- The responder I picked: Vesper and Farlight
+- I picked two on purpose, after following all 16 responders to find common
+  themes. Use both, and keep the wider pattern in view.
